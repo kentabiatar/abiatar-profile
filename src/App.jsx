@@ -1,35 +1,42 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useEffect } from 'react';
+import Section1 from './components/Section1.jsx';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const numberOfSections = 5; // Set the number of sections
+  const totalScrollableHeight = numberOfSections * 100; // Total height in vh
+
+  // Function to set the scroll variable
+  const setScrollVar = () => {
+    const htmlElement = document.documentElement;
+    const scrollTop = htmlElement.scrollTop; // Current scroll position
+    const clientHeight = window.innerHeight; // Height of the viewport
+
+    // Calculate the scroll value in vh
+    const currentScrollValue = (scrollTop / clientHeight) * 100; // Convert to vh units
+
+    // Set the CSS variable for scroll value
+    htmlElement.style.setProperty("--scroll", Math.min(currentScrollValue, totalScrollableHeight));
+
+    // Log the scroll value to the console
+    console.log(`Scroll Value: ${Math.min(currentScrollValue, totalScrollableHeight)}`);
+  };
+
+  useEffect(() => {
+    window.addEventListener('scroll', setScrollVar);
+
+    // Cleanup the event listener on component unmount
+    return () => {
+      window.removeEventListener('scroll', setScrollVar);
+    };
+  }, []);
 
   return (
     <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Section1 />
+
     </>
-  )
+  );
 }
 
-export default App
+export default App;

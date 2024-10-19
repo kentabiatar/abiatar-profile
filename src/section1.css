@@ -1,0 +1,143 @@
+.section1{
+    background-image: url('./assets/low-angle-shot-glass-high-rise-business-building-with-reflection-clouds-sky-it.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.head-container{
+    box-sizing: border-box;
+    height: 15vh;
+    width: 100vw;
+    padding: 0 5% 0 5%;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    transition: 0.2s ease-in-out;
+}
+
+.head-container:hover{
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4.9px);
+    -webkit-backdrop-filter: blur(4.9px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nav-container{
+    display: flex;
+    flex-direction: row;
+    width: 20vw;
+    justify-content: space-between;
+    font-size: 1.25rem;
+    font-family: 'Courier New', Courier, monospace;
+    
+}
+
+a{
+    text-decoration: none;
+    color: black;
+    transform: all 0.2s ease-in-out;
+}
+
+
+a:hover{
+
+    font-weight: bold;
+}
+h2{
+    font-size: 2rem;
+}
+
+
+.title-container{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20vh;
+    transform: translate(0, calc(min(var(--scroll), 100) * 1vh));
+}
+
+.text-animation-container{
+    font-size: 5rem;
+    height: 10vh;
+    display: flex;
+    flex-direction: row;
+}
+
+.words {
+    padding-top: 1vh;
+    font-weight: bold;
+    overflow: hidden;
+    position: relative;
+    margin-left: 3vw;
+  }
+
+.words::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      var(--bg-color) 10%,
+      transparent 30%,
+      transparent 70%,
+      var(--bg-color) 90%
+    );
+    z-index: 20;
+  }
+
+  .word {
+    display: block;
+    height: 100%;
+    animation: spin_4991 7s infinite;
+  }
+  @keyframes spin_4991 {
+    0% {
+      -webkit-transform: translateY(0%);
+      transform: translateY(0%);
+    }
+    20% {
+      -webkit-transform: translateY(-100%);
+      transform: translateY(-100%);
+    }
+    40% {
+      -webkit-transform: translateY(-200%);
+      transform: translateY(-200%);
+    }
+    60% {
+      -webkit-transform: translateY(-300%);
+      transform: translateY(-300%);
+    }
+    80% {
+      -webkit-transform: translateY(-400%);
+      transform: translateY(-400%);
+    }
+    100% {
+      -webkit-transform: translateY(-500%);
+      transform: translateY(-500%);
+    }
+  }
+
+
+  .section2{
+    background-image: url('./assets/low-angle-shot-glass-high-rise-business-building-with-reflection-clouds-sky-it 2.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Courier New', Courier, monospace;
+}
+  

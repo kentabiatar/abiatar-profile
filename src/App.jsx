@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Section1 from './components/Section1.jsx';
+import Section2 from './components/Section2.jsx';
 import './App.css';
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
   return (
     <>
       <Section1 />
+      <Section2 />
 
     </>
   );

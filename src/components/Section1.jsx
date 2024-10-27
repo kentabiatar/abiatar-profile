@@ -7,6 +7,9 @@ function Section1(){
         <>
         <section className='section1'>
             <Header />
+        </section>
+
+        <section className="section1b">
             <div className="title-container">
                 <h3>Experts in</h3>
                 <div className="text-animation-container">
@@ -21,10 +24,7 @@ function Section1(){
                     </div>
                 </div>
             </div>
-        </section>
-
-        <section className="section2">
-            
+            <a class="btn-shine">Contact Us</a>
         </section>
         </>
     );

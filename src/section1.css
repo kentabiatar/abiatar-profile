@@ -60,12 +60,9 @@ h2{
 .title-container{
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    width: 100vw;
     justify-content: center;
     align-items: center;
-    margin-bottom: 20vh;
-    transform: translate(0, calc(min(var(--scroll), 100) * 1vh));
+    transform: translate(0, calc((min(var(--scroll), 100) - 100) * 1vh));
 }
 
 .text-animation-container{
@@ -128,16 +125,44 @@ h2{
     }
   }
 
-
-  .section2{
-    background-image: url('./assets/low-angle-shot-glass-high-rise-business-building-with-reflection-clouds-sky-it 2.jpg');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    height: 100vh;
-    width: 100vw;
-    display: flex;
-    flex-direction: column;
-    font-family: 'Courier New', Courier, monospace;
+.section1b {
+  background-image: url('./assets/low-angle-shot-glass-high-rise-business-building-with-reflection-clouds-sky-it 2.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center;     /* Center vertically */
+  font-family: 'Courier New', Courier, monospace;
 }
-  
+.btn-shine {
+  padding: 12px 48px;
+  color: #000000; /* Set initial text color to black */
+  background: linear-gradient(to right, #000000 0%, white 10%, #000000 20%);
+  background-position: 0;
+  background-size: 200%; /* Ensures gradient covers the text width */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s infinite linear;
+  animation-fill-mode: forwards;
+  -webkit-text-size-adjust: none;
+  font-weight: 600;
+  font-size: 1.5rem; /* Set font size to 1.5rem */
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 0px;
+  }
+  60% {
+    background-position: 200px;
+  }
+  100% {
+    background-position: 200px;
+  }
+}

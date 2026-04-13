@@ -1,4 +1,5 @@
 
+
 function SendMail(){
     var params = {
         from_name : document.getElementById("Name").value,
@@ -350,7 +351,7 @@ section4_5Observer.observe(section4_5);
 
       // Make elements equal to the viewport height.
       function setToViewportHeight(selector, forceViewportMax) {
-        var viewportHeight = $(window).innerHeight();
+        var viewportHeight = window.innerWidth < 900 ? $(window).innerHeight() + 2000 : $(window).innerHeight();
 
         $(selector).each(function() {
           var height = $(this).height();

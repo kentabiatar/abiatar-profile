@@ -413,6 +413,7 @@ div {
 /* ── SECTION 4: PORTFOLIO GRID ────────────────────────────── */
 .section4 {
   width: 100%;
+
   background: var(--bg-primary);
   box-sizing: border-box;
   overflow: hidden;
@@ -426,7 +427,7 @@ div {
 
 .image-column-grid {
   position: relative;
-  min-height: 400px;
+  min-height: 1400px;
   overflow: hidden;
   margin: 0 auto;
 }
@@ -539,7 +540,7 @@ div {
 }
 
 .section4-5{
-  min-height: 600px;
+  min-height: 1600px;
   content: "";
 }
 
@@ -1153,4 +1154,15 @@ textarea::placeholder {
   .section7 {
     padding: 2rem 1.5rem;
   }
+}
+
+@media (hover: none) {
+    .image-column-grid .item .text {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* .image-column-grid{
+      min-height: 80000px;
+    } */
 }

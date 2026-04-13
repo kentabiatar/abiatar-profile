@@ -149,104 +149,6 @@ const textLoad = () => {
 textLoad();
 setInterval(textLoad, 42000);
 
-
-// const img = [
-//     "url('./images/projects/SDH.png')",
-//     "url('./images/projects/UnivMalang.jpg')",
-//     "url('./images/projects/Polda-sulteng.jpg')",
-    
-//     "url('./images/projects/RichPalaceSBY.jpg')",
-//     "url('./images/projects/RSUDSumberjo.jpg')",
-//     "url('./images/projects/berryBiz.jpg')",
-
-//     "url('./images/projects/TheMajNusaDua.jpg')",
-//     "url('./images/projects/ClubBaliMirage.JPEG')",
-//     "url('./images/projects/GORMerdekaSukabumi.jpg')",
-
-//     "url('./images/projects/66Suites.jpg.avif')",
-//     "url('./images/projects/AnantaLegian.jpg')",
-//     "url('./images/projects/hangtuah.jpg')"
-// ]
-
-// const title = [
-//     "Sekolah Dian Harapan",
-//     "Universitas Malang",
-//     "Polda Sulteng",
-    
-//     "Hotel Rich Palace SBY",
-//     "RSUD Sumberrejo",
-//     "Hotel Berry Biz Bali",
-    
-//     "The Maj Nusa Dua",
-//     "Club Bali Mirage",
-//     "GOR Merdeka Sukabumi",
-
-//     "66 Suites & Residence",
-//     "Hotel Ananta Legian",
-//     "Univ Hang Tuah"
-// ]
-
-
-// const titleText1 = document.querySelectorAll(".title1");
-// const titleText2 = document.querySelectorAll(".title2");
-// const titleText3 = document.querySelectorAll(".title3");
-
-// const picture1 = document.querySelectorAll('.picture1');
-// const picture2 = document.querySelectorAll('.picture2');
-// const picture3 = document.querySelectorAll('.picture3');
-
-// const year2022 = document.querySelector('.year2022');
-// const year2020 = document.querySelector('.year2020');
-// const year2018 = document.querySelector('.year2018');
-// const year2016 = document.querySelector('.year2016');
-
-// function updateContent(pictures, titles) {
-    
-//     for(var i = 0;i < titleText1.length; i++){
-//         picture1[i].style.backgroundImage = pictures[0];
-//         picture2[i].style.backgroundImage = pictures[1];
-//         picture3[i].style.backgroundImage = pictures[2];
-
-//         titleText1[i].textContent = titles[0];
-//         titleText2[i].textContent = titles[1];
-//         titleText3[i].textContent = titles[2];
-
-//     }
-
-// }
-
-// // Event listeners for the year buttons
-// year2022.addEventListener('click', function() {
-//     updateContent([img[0], img[1], img[2]], [title[0], title[1], title[2]]);
-// });
-
-// year2020.addEventListener('click', function() {
-//     updateContent([img[3], img[4], img[5]], [title[3], title[4], title[5]]);
-// });
-
-// year2018.addEventListener('click', function() {
-//     updateContent([img[6], img[7], img[8]], [title[6], title[7], title[8]]);
-// });
-
-// year2016.addEventListener('click', function() {
-//     updateContent([img[9], img[10], img[11]], [title[9], title[10], title[11]]);
-// });
-
-// let i = 0;
-
-// const intervalId = setInterval(() => {
-    
-//     projectContainer.style.backgroundImage = img[i];
-//     titleText.textContent = title[i]
-//     i++;
-//     if (i > 2) {
-//         i = 0;
-//     }
-// }, 5000); 
-
-
-
-
 const projectText = document.querySelector('.project-text');
 const section3 = document.querySelector('.section3');
 const section4 = document.querySelector('.section4');
@@ -295,9 +197,9 @@ window.addEventListener('scroll', () => {
 const section4_5 = document.querySelector('.section4-5');
 const section5 = document.querySelector('.section5');
 const statsWrapper = document.querySelector('.stats-wrapper');
-
 window.addEventListener('scroll', () => {
     const section5Rect = section5.getBoundingClientRect();
+    const section4_5Rect = section4_5.getBoundingClientRect(); // 1. Add this variable
     
     // The point where stats naturally sit = center of section5
     const naturalCenter = section5Rect.top + section5.offsetHeight / 2;
@@ -311,36 +213,40 @@ window.addEventListener('scroll', () => {
 
     if (naturalCenter <= viewportCenter) {
         // Stats have reached their natural position — land them
-        statsWrapper.style.position = '';
+        statsWrapper.style.position = 'static';
         statsWrapper.style.top = '';
         statsWrapper.style.left = '';
         statsWrapper.style.transform = '';
-        // statsWrapper.style.opacity = '1';
-    } else if (section5Rect.top <= window.innerHeight) {
-        // Section5 entering viewport — fix stats at center, scaling down
+        
+    } else if (section4_5Rect.top <= window.innerHeight) { // 2. Change this condition!
+        // Section 4.5 entering viewport — fix stats at center EARLY so it fades in on-screen
         statsWrapper.style.position = 'fixed';
         statsWrapper.style.top = '50%';
         statsWrapper.style.left = '50%';
         statsWrapper.style.transform = `translate(-50%, -50%) scale(${scale})`;
-        // statsWrapper.style.opacity = '1';
-    } else {
-        // Not visible yet — reset
-        // statsWrapper.style.position = '';
-        // statsWrapper.style.transform = '';
-        // statsWrapper.style.opacity = '0';
         
+    } else {
+        // Not visible yet — reset to prevent ghosting when scrolling rapidly back up
+        // statsWrapper.style.position = '';
+        // statsWrapper.style.top = '';
+        // statsWrapper.style.left = '';
+        // statsWrapper.style.transform = '';
     }
 });
 
 const section4_5Observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            statsWrapper.classList.add('fade-in');
+            // Double rAF ensures the browser has painted the initial
+            // opacity:0 state before the fade-in class is applied to prevent delay on first refresh
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    statsWrapper.classList.add('fade-in');
+                });
+            });
         } else if (entry.boundingClientRect.top > 0) {
-            // section4 is below the viewport — user scrolled back up
             statsWrapper.classList.remove('fade-in');
         }
-        // if top <= 0, section4 is above viewport (user scrolled past) — do nothing
     });
 }, { threshold: 0.01 });
 

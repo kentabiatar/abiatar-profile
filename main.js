@@ -158,8 +158,6 @@ if (window.innerWidth > 480){
     mobileOnly.remove()
 }
 
-
-
 const section4Observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -170,7 +168,7 @@ const section4Observer = new IntersectionObserver((entries) => {
         }
         // if top <= 0, section4 is above viewport (user scrolled past) — do nothing
     });
-}, { threshold: 0.15 });
+}, { threshold: window.innerWidth > 480 ? 0.15 : 0.10 });
 
 section4Observer.observe(section4);
 

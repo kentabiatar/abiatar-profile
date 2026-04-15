@@ -277,86 +277,85 @@ section4_5Observer.observe(section4_5);
         });
       }
 
-      // Reverse scroll of the middle column in the Image Column Grid.
-      var reverseScroll = (function() {
-
+    // Reverse scroll of the middle column in the Image Column Grid.
+    var reverseScroll = (function() {
         var selector = '.image-column-grid .reverse';
         var selectorNotReverse = '.image-column-grid .column:not(.reverse)';
         var wrapSelector = '.image-column-grid';
         var fixedOffsetEdge = 0;
 
         var setupBindings = function() {
-
-          // Regular column element(s)
-          $(selectorNotReverse).each(function(index, el) {
-            var startOffset = window.innerHeight - fixedOffsetEdge;
-            $(el).css('margin-top', startOffset + "px");
-            $(el).css('margin-bottom', startOffset + "px");
-          });
-
-          // Reversed column element(s)
-          $(selector).each(function(index, el) {
-            var container = $(el).closest(wrapSelector);
-            if ($(container).length == 0) { return; }
-
-            var wrapHeight = $(container).outerHeight();
-            var elHeight = $(el).outerHeight();
-            var firstChildHeight = $('*:first-child', el).outerHeight();
-            var lastChildHeight = $('*:last-child', el).outerHeight();
-
-            var scrollTotal = (wrapHeight + elHeight) - fixedOffsetEdge + 100;
-
-            $(el).css('top', (-elHeight + fixedOffsetEdge) + "px");
-
-            let ticking = false;
-            $(window).on('scroll', function() {
-                if (!ticking) {
-                    requestAnimationFrame(function() {
-                        if (isScrolledIntoView($(container)[0], false) && wrapHeight > 0) {
-
-                            var scrollStart = window.innerHeight;
-
-                            var containerOffset = $(container).offset().top;
-                            if (containerOffset < window.innerHeight) {
-                                scrollStart = window.innerHeight - containerOffset;
-                            }
-
-                            var elemTop = $(container)[0].getBoundingClientRect().top;
-
-                            var minToStartScroll = fixedOffsetEdge;
-                            if (scrollStart > minToStartScroll) {
-                                minToStartScroll = scrollStart;
-                            }
-                            var percentScrolled = (window.innerHeight - elemTop - minToStartScroll) / (wrapHeight - window.innerHeight + lastChildHeight + fixedOffsetEdge);
-
-                            if (percentScrolled < 0) { percentScrolled = 0; }
-                            if (percentScrolled > 1) { percentScrolled = 1.0; }
-
-                            var newMargin = (scrollTotal * percentScrolled);
-                            $(el).css('transform', 'translateY(' + newMargin + 'px)');
-                        }
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
+            // Regular column element(s)
+            $(selectorNotReverse).each(function(index, el) {
+                var startOffset = window.innerHeight - fixedOffsetEdge;
+                $(el).css('margin-top', startOffset + "px");
+                $(el).css('margin-bottom', startOffset + "px");
             });
 
-          });
+            // Reversed column element(s)
+            $(selector).each(function(index, el) {
+                var container = $(el).closest(wrapSelector);
+                if ($(container).length == 0) { return; }
 
-        }; // end setupBindings
+                var wrapHeight = $(container).outerHeight();
+                var elHeight = $(el).outerHeight();
+                var lastChildHeight = $('*:last-child', el).outerHeight();
+                var scrollTotal = (wrapHeight + elHeight) - fixedOffsetEdge + 100;
+
+                $(el).css('top', (-elHeight + fixedOffsetEdge) + "px");
+
+                let ticking = false;
+
+                // FIX 1: Turn off the previous scroll listener before attaching a new one!
+                $(window).off('scroll.revScroll' + index).on('scroll.revScroll' + index, function() {
+                    if (!ticking) {
+                        requestAnimationFrame(function() {
+                            if (isScrolledIntoView($(container)[0], false) && wrapHeight > 0) {
+
+                                var scrollStart = window.innerHeight;
+                                var containerOffset = $(container).offset().top;
+
+                                if (containerOffset < window.innerHeight) {
+                                    scrollStart = window.innerHeight - containerOffset;
+                                }
+
+                                var elemTop = $(container)[0].getBoundingClientRect().top;
+                                var minToStartScroll = fixedOffsetEdge;
+
+                                if (scrollStart > minToStartScroll) {
+                                    minToStartScroll = scrollStart;
+                                }
+
+                                var percentScrolled = (window.innerHeight - elemTop - minToStartScroll) / (wrapHeight - window.innerHeight + lastChildHeight + fixedOffsetEdge);
+
+                                if (percentScrolled < 0) { percentScrolled = 0; }
+                                if (percentScrolled > 1) { percentScrolled = 1.0; }
+
+                                var newMargin = (scrollTotal * percentScrolled);
+                                
+                                // FIX 2: Use translate3d to guarantee iOS hardware acceleration
+                                $(el).css('transform', 'translate3d(0, ' + newMargin + 'px, 0)');
+                            }
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                });
+            });
+        };
 
         var init = function() {
-          setupBindings();
+            setupBindings();
         };
 
         return {
-          init: init
+            init: init
         };
-      })();
+    })();
 
 
       // Check if element is scrolled into view.
-      function isScrolledIntoView(el, fullyInView) {
+    function isScrolledIntoView(el, fullyInView) {
         var elemTop = el.getBoundingClientRect().top;
         var elemBottom = el.getBoundingClientRect().bottom;
         var isVisible = false;
@@ -367,16 +366,20 @@ section4_5Observer.observe(section4_5);
           isVisible = elemTop <= window.innerHeight;
         }
         return isVisible;
-      }
+    }
 
-      // INIT
-      setToViewportHeight('.viewport-height', false);
-      reverseScroll.init();
+    // INIT
+    setToViewportHeight('.viewport-height', false);
+    reverseScroll.init();
 
-      // Window Resize
-      $(window).resize(function() {
-        setToViewportHeight('.viewport-height', false);
-        reverseScroll.init();
-      });
+    // FIX 3: Window Resize with Debounce to protect iOS scrolling
+    var resizeTimer;
+    $(window).resize(function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            setToViewportHeight('.viewport-height', false);
+            reverseScroll.init();
+        }, 250); // Waits 250ms after the resize finishes before recalculating
+    });
 
     })(jQuery);

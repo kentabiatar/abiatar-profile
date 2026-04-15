@@ -419,6 +419,10 @@ div {
   overflow: hidden;
 }
 
+.image-column-grid .item.mobile-only {
+    display: none;
+}
+
 .max-wrap {
   max-width: 1060px;
   margin-left: auto;
@@ -1117,6 +1121,9 @@ textarea::placeholder {
   /* Single column portfolio on phone */
   .image-column-grid .column {
     width: 100%;
+  }
+  .image-column-grid .item.mobile-only {
+      display: block;
   }
 
 .yearsExp-container,

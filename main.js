@@ -152,6 +152,13 @@ setInterval(textLoad, 42000);
 const projectText = document.querySelector('.project-text');
 const section3 = document.querySelector('.section3');
 const section4 = document.querySelector('.section4');
+const mobileOnly = document.querySelector('.mobile-only');
+
+if (window.innerWidth > 480){
+    mobileOnly.remove()
+}
+
+
 
 const section4Observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -163,7 +170,7 @@ const section4Observer = new IntersectionObserver((entries) => {
         }
         // if top <= 0, section4 is above viewport (user scrolled past) — do nothing
     });
-}, { threshold: 0.20 });
+}, { threshold: window.innerWidth > 480 ? 0.20 : 0.10 });
 
 section4Observer.observe(section4);
 
@@ -257,7 +264,7 @@ section4_5Observer.observe(section4_5);
 
       // Make elements equal to the viewport height.
       function setToViewportHeight(selector, forceViewportMax) {
-        var viewportHeight = window.innerWidth < 900 ? $(window).innerHeight() + 2000 : $(window).innerHeight();
+        var viewportHeight = window.innerWidth < 900 ? $(window).innerHeight() : $(window).innerHeight();
 
         $(selector).each(function() {
           var height = $(this).height();

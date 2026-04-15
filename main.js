@@ -170,7 +170,7 @@ const section4Observer = new IntersectionObserver((entries) => {
         }
         // if top <= 0, section4 is above viewport (user scrolled past) — do nothing
     });
-}, { threshold: window.innerWidth > 480 ? 0.20 : 0.10 });
+}, { threshold: 0.15 });
 
 section4Observer.observe(section4);
 
@@ -264,7 +264,7 @@ section4_5Observer.observe(section4_5);
 
       // Make elements equal to the viewport height.
       function setToViewportHeight(selector, forceViewportMax) {
-        var viewportHeight = window.innerWidth < 900 ? $(window).innerHeight() : $(window).innerHeight();
+        var viewportHeight = $(window).innerHeight();
 
         $(selector).each(function() {
           var height = $(this).height();

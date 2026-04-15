@@ -234,7 +234,7 @@ div {
   color: var(--accent-bright);
   letter-spacing: -0.01em;
   width: 0ch;
-  animation: typing 3s steps(24) infinite, blink 0.6s infinite;
+  animation: typing 3s cubic-bezier(0.4, 0, 0.2, 1) infinite, blink 0.6s infinite;
   white-space: nowrap;
   overflow: hidden;
   border-right: 2px solid var(--accent);
@@ -1022,7 +1022,7 @@ textarea::placeholder {
   }
 
   .text-container {
-    padding: 0 7rem 25rem 2rem;
+    padding: 0 1.5rem 25rem 2rem;
   }
 
   .first-text {
@@ -1117,6 +1117,46 @@ textarea::placeholder {
   .Email-container {
     width: 100%;
   }
+
+  /* Update this in your main CSS or the mobile media query */
+  .text, .sec-text {
+      /* Lowered the minimum from 2.4rem to 1.8rem */
+      font-size: clamp(1.8rem, 5.5vw, 4.8rem); 
+  }
+
+  .quote{
+    font-size: clamp(1.6rem, 4vw, 3.6rem);
+  }
+
+  .contact-btn {
+    height: 45px;
+    font-size: 0.58rem;
+
+  }
+  /* .contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 50px;
+  padding: 0 2rem;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  background: rgba(12, 16, 24, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  width: auto;
+  margin-top: 0;
+} */
 
   /* Single column portfolio on phone */
   .image-column-grid .column {

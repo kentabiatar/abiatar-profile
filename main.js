@@ -308,31 +308,39 @@ section4_5Observer.observe(section4_5);
 
             $(el).css('top', (-elHeight + fixedOffsetEdge) + "px");
 
+            let ticking = false;
             $(window).on('scroll', function() {
-              if (isScrolledIntoView($(container)[0], false) && wrapHeight > 0) {
+                if (!ticking) {
+                    requestAnimationFrame(function() {
+                        if (isScrolledIntoView($(container)[0], false) && wrapHeight > 0) {
 
-                var scrollStart = window.innerHeight;
+                            var scrollStart = window.innerHeight;
 
-                var containerOffset = $(container).offset().top;
-                if (containerOffset < window.innerHeight) {
-                  scrollStart = window.innerHeight - containerOffset;
+                            var containerOffset = $(container).offset().top;
+                            if (containerOffset < window.innerHeight) {
+                                scrollStart = window.innerHeight - containerOffset;
+                            }
+
+                            var elemTop = $(container)[0].getBoundingClientRect().top;
+
+                            var minToStartScroll = fixedOffsetEdge;
+                            if (scrollStart > minToStartScroll) {
+                                minToStartScroll = scrollStart;
+                            }
+                            var percentScrolled = (window.innerHeight - elemTop - minToStartScroll) / (wrapHeight - window.innerHeight + lastChildHeight + fixedOffsetEdge);
+
+                            if (percentScrolled < 0) { percentScrolled = 0; }
+                            if (percentScrolled > 1) { percentScrolled = 1.0; }
+
+                            var newMargin = (scrollTotal * percentScrolled);
+                            $(el).css('transform', 'translateY(' + newMargin + 'px)');
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
                 }
-
-                var elemTop = $(container)[0].getBoundingClientRect().top;
-
-                var minToStartScroll = fixedOffsetEdge;
-                if (scrollStart > minToStartScroll) {
-                  minToStartScroll = scrollStart;
-                }
-                var percentScrolled = (window.innerHeight - elemTop - minToStartScroll) / (wrapHeight - window.innerHeight + lastChildHeight + fixedOffsetEdge);
-
-                if (percentScrolled < 0) { percentScrolled = 0; }
-                if (percentScrolled > 1) { percentScrolled = 1.0; }
-
-                var newMargin = (scrollTotal * percentScrolled);
-                $(el).css('transform', 'translateY(' + newMargin + 'px)');
-              }
             });
+
           });
 
         }; // end setupBindings

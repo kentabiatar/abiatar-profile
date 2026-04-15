@@ -423,6 +423,14 @@ div {
     display: none;
 }
 
+.image-column-grid .column {
+    will-change: transform;
+}
+
+.image-column-grid .reverse {
+    will-change: transform;
+}
+
 .max-wrap {
   max-width: 1060px;
   margin-left: auto;
